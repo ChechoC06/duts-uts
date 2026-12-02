@@ -1,0 +1,53 @@
+<%@page pageEncoding="UTF-8"%>
+<%-- Mensajes flash y avisos de sesión/permisos --%>
+<%
+    String _mensajeOk = (String) session.getAttribute("ok");
+    String _mensajeError = (String) session.getAttribute("error");
+    if (_mensajeOk != null) {
+        session.removeAttribute("ok");
+    }
+    if (_mensajeError != null) {
+        session.removeAttribute("error");
+    }
+    Object _errorReq = request.getAttribute("error");
+    if (_errorReq != null) {
+        _mensajeError = String.valueOf(_errorReq);
+    }
+    Object _okReq = request.getAttribute("ok");
+    if (_okReq != null) {
+        _mensajeOk = String.valueOf(_okReq);
+    }
+    if ("1".equals(request.getParameter("sesion"))) {
+        _mensajeError = "Debes iniciar sesión para acceder a esta sección.";
+    }
+    if ("1".equals(request.getParameter("denegado"))) {
+        _mensajeError = "No tienes permisos de administrador para esa sección.";
+    }
+    if ("1".equals(request.getParameter("salido"))) {
+        _mensajeOk = "Tu sesión se cerró de forma segura. ¡Hasta pronto!";
+    }
+%>
+<% if (_mensajeOk != null) { %>
+<div class="container mt-3">
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-circle-check"></i> <%= _mensajeOk %>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
+    </div>
+</div>
+<% } %>
+<% if (_mensajeError != null) { %>
+<div class="container mt-3">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i> <%= _mensajeError %>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
+    </div>
+</div>
+<% } %>
+<% Object _dbError = application.getAttribute("dbError"); if (_dbError != null && _mensajeError == null) { %>
+<div class="container mt-3">
+    <div class="alert alert-warning" role="alert">
+        <i class="fa-solid fa-database"></i> No se pudo conectar con MySQL: <%= _dbError %>
+        Revisa la configuración en <code>WEB-INF/web.xml</code>.
+    </div>
+</div>
+<% } %>

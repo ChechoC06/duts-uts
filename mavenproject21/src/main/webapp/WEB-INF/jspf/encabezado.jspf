@@ -1,0 +1,112 @@
+<%@page pageEncoding="UTF-8"%>
+<%-- Encabezado + menú reutilizable. Cada página define antes: titulo, activo --%>
+<%@page import="com.mycompany.mavenproject2.modelo.Usuario"%>
+<%@page import="com.mycompany.mavenproject2.dao.UsuarioDAO"%>
+<%@page import="com.mycompany.mavenproject2.util.Formato"%>
+<%!
+    private String on(String a, String b) {
+        return (a != null && a.equals(b)) ? " active" : "";
+    }
+%>
+<%
+    Usuario usuarioSesion = null;
+    boolean esAdmin = false;
+    try {
+        Object hdrUidObj = session.getAttribute("usuarioId");
+        if (hdrUidObj instanceof Integer) {
+            usuarioSesion = new UsuarioDAO().buscarPorId((Integer) hdrUidObj);
+            if (usuarioSesion != null) {
+                session.setAttribute("usuario", usuarioSesion);
+                session.setAttribute("rol", usuarioSesion.getRol());
+                esAdmin = usuarioSesion.isAdministrador();
+            }
+        }
+    } catch (Exception ex) {
+        // Si la base de datos no responde se usa el usuario guardado en sesión.
+    }
+    if (usuarioSesion == null) {
+        Object hdrUsuario = session.getAttribute("usuario");
+        if (hdrUsuario instanceof Usuario) {
+            usuarioSesion = (Usuario) hdrUsuario;
+            esAdmin = usuarioSesion.isAdministrador();
+        }
+    }
+%>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> | DUTS-Pay · UTS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@700;800&display=swap">
+    <link rel="stylesheet" href="css/duts.css">
+</head>
+<body>
+<div class="topbar d-none d-md-block">
+    <div class="container d-flex justify-content-between">
+        <span><i class="fa-solid fa-location-dot"></i>Calle de los Estudiantes No. 9-82, Ciudadela Real de Minas · Bucaramanga</span>
+        <span><i class="fa-solid fa-phone"></i>PBX (+57) 607 691 7700 &nbsp;|&nbsp; <i class="fa-solid fa-globe"></i><a href="https://www.uts.edu.co" target="_blank" rel="noopener">www.uts.edu.co</a></span>
+    </div>
+</div>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-uts sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.jsp"><img src="img/logo-uts.png" alt="Logo de las Unidades Tecnológicas de Santander"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link<%= on("inicio", activo) %>" href="index.jsp"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle<%= on("cuenta", activo) %>" href="#" data-toggle="dropdown"><i class="fa-solid fa-wallet"></i> Mi cuenta</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="dashboard.jsp"><i class="fa-solid fa-chart-line fa-fw"></i> Panel de cuenta</a>
+                        <a class="dropdown-item" href="promedios.jsp"><i class="fa-solid fa-chart-simple fa-fw"></i> Promedios (semana/mes/semestre/año)</a>
+                        <a class="dropdown-item" href="duts.jsp"><i class="fa-solid fa-coins fa-fw"></i> Mis DUTS (CRUD)</a>
+                        <a class="dropdown-item" href="enviar.jsp"><i class="fa-solid fa-paper-plane fa-fw"></i> Enviar DUTS</a>
+                        <a class="dropdown-item" href="perfil.jsp"><i class="fa-solid fa-user fa-fw"></i> Mi perfil</a>
+                        <a class="dropdown-item" href="ingreso-informacion.jsp"><i class="fa-solid fa-pen-to-square fa-fw"></i> Ingreso de información</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle<%= on("eventos", activo) %>" href="#" data-toggle="dropdown"><i class="fa-solid fa-calendar-days"></i> Eventos UTS</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="eventos.jsp"><i class="fa-solid fa-calendar-check fa-fw"></i> Ver eventos y obtener DUTS</a>
+                        <a class="dropdown-item" href="mis-eventos.jsp"><i class="fa-solid fa-ticket fa-fw"></i> Mis inscripciones</a>
+                        <% if (esAdmin) { %>
+                        <a class="dropdown-item" href="admin-eventos.jsp"><i class="fa-solid fa-gears fa-fw"></i> Gestión de eventos (CRUD)</a>
+                        <% } %>
+                        <a class="dropdown-item" href="novedades.jsp"><i class="fa-regular fa-newspaper fa-fw"></i> Novedades y noticias</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle<%= on("extras", activo) %>" href="#" data-toggle="dropdown"><i class="fa-solid fa-star"></i> Más</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="top12.jsp"><i class="fa-solid fa-trophy fa-fw"></i> Top 12 Uteístas</a>
+                        <a class="dropdown-item" href="calculadora.jsp"><i class="fa-solid fa-calculator fa-fw"></i> Calculadoras</a>
+                        <a class="dropdown-item" href="funcionalidades.jsp"><i class="fa-solid fa-layer-group fa-fw"></i> 10 funcionalidades</a>
+                        <% if (esAdmin) { %>
+                        <a class="dropdown-item" href="admin.jsp"><i class="fa-solid fa-chart-pie fa-fw"></i> Panel administrador</a>
+                        <a class="dropdown-item" href="admin-novedades.jsp"><i class="fa-solid fa-bullhorn fa-fw"></i> CRUD de novedades</a>
+                        <% } %>
+                    </div>
+                </li>
+            </ul>
+            <% if (usuarioSesion != null) { %>
+            <span class="chip-saldo mr-3"><i class="fa-solid fa-coins"></i> <%= Formato.numero(usuarioSesion.getSaldo()) %> DUTS</span>
+            <div class="dropdown">
+                <a class="btn btn-sm btn-light dropdown-toggle" href="#" data-toggle="dropdown"><i class="fa-solid fa-circle-user"></i> <%= Formato.esc(usuarioSesion.getNombreCorto()) %></a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <a class="dropdown-item" href="perfil.jsp"><i class="fa-solid fa-user fa-fw"></i> Mi perfil</a>
+                    <% if (esAdmin) { %><a class="dropdown-item" href="admin.jsp"><i class="fa-solid fa-chart-pie fa-fw"></i> Panel administrador</a><% } %>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="logout"><i class="fa-solid fa-right-from-bracket fa-fw"></i> Cerrar sesión</a>
+                </div>
+            </div>
+            <% } else { %>
+            <a href="login.jsp" class="btn btn-sm btn-light mr-2"><i class="fa-solid fa-right-to-bracket"></i> Ingresar</a>
+            <a href="registro.jsp" class="btn btn-sm btn-lime"><i class="fa-solid fa-user-plus"></i> Registrarse</a>
+            <% } %>
+        </div>
+    </div>
+</nav>

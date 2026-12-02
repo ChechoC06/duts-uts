@@ -1,0 +1,9 @@
+FOTOS DE LAS UTS (deben ser fotos tomadas por ustedes)
+Coloquen aquí estos archivos .jpg (sugerido 1600x900 px para campus.jpg y 800x450 px para las demás):
+  campus.jpg          -> imagen principal del inicio y del login
+  evento-rally.jpg    -> Rally de Observación UTS
+  evento-paz.jpg      -> Semana por la Paz
+  evento-desafio.jpg  -> Desafío Uteísta
+  evento-ascun.jpg    -> Torneos ASCUN
+Mientras no existan, el sitio muestra un degradado rojo UTS (#6D100A).
+Video: coloquen video/duts-pay.mp4

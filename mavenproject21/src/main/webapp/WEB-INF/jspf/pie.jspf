@@ -1,0 +1,51 @@
+<%@page pageEncoding="UTF-8"%>
+<%-- Pie de página reutilizable --%>
+<footer class="footer-uts">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <span class="logo-box"><img src="img/logo-uts.png" alt="Unidades Tecnológicas de Santander"></span>
+                <p>DUTS-Pay es la plataforma de moneda virtual de la comunidad uteísta: acumula DUTS participando en eventos institucionales y avanza hacia la meta simulada de graduación de 70.000 DUTS.</p>
+            </div>
+            <div class="col-6 col-lg-2 mb-4">
+                <h5>Navegación</h5>
+                <ul>
+                    <li><a href="index.jsp">Inicio</a></li>
+                    <li><a href="dashboard.jsp">Mi cuenta</a></li>
+                    <li><a href="eventos.jsp">Eventos UTS</a></li>
+                    <li><a href="novedades.jsp">Novedades</a></li>
+                    <li><a href="top12.jsp">Top 12 Uteístas</a></li>
+                    <li><a href="funcionalidades.jsp">Funcionalidades</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3 mb-4">
+                <h5>Contacto sede principal</h5>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i>Calle de los Estudiantes No. 9-82, Ciudadela Real de Minas, Bucaramanga</li>
+                    <li><i class="fa-solid fa-phone"></i>PBX (+57) 607 691 7700</li>
+                    <li><i class="fa-solid fa-phone-volume"></i>Línea gratuita 01 8000 940203</li>
+                    <li><i class="fa-solid fa-envelope"></i>uts@correo.uts.edu.co</li>
+                </ul>
+            </div>
+            <div class="col-lg-3 mb-4">
+                <h5>Sedes UTS</h5>
+                <ul>
+                    <li><i class="fa-solid fa-building-columns"></i>Bucaramanga (principal)</li>
+                    <li><i class="fa-solid fa-building-columns"></i>Barrancabermeja · Cra. 36D # 65-20</li>
+                    <li><i class="fa-solid fa-building-columns"></i>Piedecuesta · Km 2 vía Guatiguará</li>
+                    <li><i class="fa-solid fa-building-columns"></i>Vélez · Calle 12 # 5-33</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container d-flex flex-wrap justify-content-between">
+            <span>© 2026 DUTS-Pay · Proyecto del curso Java Web · Unidades Tecnológicas de Santander</span>
+            <span>Samuel Andrés González Pedraza · Sergio Esteban Cuervo Pinilla · Jonathan Emmanuel Lara Lizcano</span>
+        </div>
+    </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
